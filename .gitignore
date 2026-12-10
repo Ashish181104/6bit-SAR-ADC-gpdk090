@@ -1,0 +1,24 @@
+# Cadence Virtuoso lock & temporary files
+*.cdslck
+*.cdslck.*
+*.oa-
+*~
+*.bak
+panic.log
+CDS.log*
+.cadence/
+
+# Spectre / ADE simulation outputs
+simulation/
+psf/
+netlist/
+*.raw
+*.log
+*.scs~
+ahdlSimDB/
+
+# Python & OS artifacts
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
