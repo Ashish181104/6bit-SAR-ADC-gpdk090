@@ -1,15 +1,18 @@
+
 <p align="center"><img src="docs/images/banner.png" alt="6-bit 1 MS/s SAR ADC in 90 nm CMOS" width="100%"></p>
 
 # 6-bit 1 MS/s SAR ADC in 90 nm CMOS (`gpdk090`)
 
-[https://img.shields.io/badge/PDK-gpdk090%2090nm-1e7a72]
-[https://img.shields.io/badge/sim-Cadence%20Spectre%20%2B%20ngspice--42-2f5d9e]
-[https://img.shields.io/badge/static%20error-0%20LSB%20%E2%80%A2%200%20missing%20codes-brightgreen]
-[https://img.shields.io/badge/SNDR-37.42%20dB%20%7C%20ENOB%205.92%20bit-brightgreen]
-[https://img.shields.io/badge/power-1.32%20%C2%B5W%20%40%201%20V-blue]
-[https://img.shields.io/badge/license-MIT-lightgrey]
+![PDK: gpdk090 90 nm](https://img.shields.io/badge/PDK-gpdk090%2090nm-1e7a72)
+![Simulation: Spectre + ngspice-42](https://img.shields.io/badge/sim-Cadence%20Spectre%20%2B%20ngspice--42-2f5d9e)
+![Static error: 0 LSB · 0 missing codes](https://img.shields.io/badge/static%20error-0%20LSB%20%E2%80%A2%200%20missing%20codes-brightgreen)
+![SNDR: 37.42 dB · ENOB: 5.92 bit](https://img.shields.io/badge/SNDR-37.42%20dB%20%7C%20ENOB%205.92%20bit-brightgreen)
+![Power: 1.32 µW @ 1 V](https://img.shields.io/badge/power-1.32%20%C2%B5W%20%40%201%20V-blue)
+![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)
 
-A complete transistor-level **6-bit Successive Approximation Register (SAR) Analog-to-Digital Converter** operating at **1 MS/s** (8 MHz internal SAR clock) in **90 nm CMOS (`gpdk090`)**. It uses **bottom-plate sampling**, a **1.28 pF binary-weighted C-DAC** (`Cu = 20 fF`), a **clocked StrongARM comparator with SR latch**, and custom **static/dynamic CMOS SAR logic**, achieving **0 LSB static error**, **37.42 dB SNDR (5.92-bit ENOB)**, and **1.32 µW** total power across `NN`, `SS`, and `FF` corners.
+**A transistor-level 6-bit SAR ADC implemented and verified in 90 nm CMOS.**
+
+This project develops a complete **Successive Approximation Register (SAR) Analog-to-Digital Converter** operating at **1 MS/s** (8 MHz internal SAR clock) in **90 nm CMOS (`gpdk090`)**. It uses **bottom-plate sampling**, a **1.28 pF binary-weighted C-DAC** (`Cu = 20 fF`), a **clocked StrongARM comparator with SR latch**, and custom **static/dynamic CMOS SAR logic**, achieving **0 LSB static error**, **37.42 dB SNDR (5.92-bit ENOB)**, and **1.32 µW** total power across `NN`, `SS`, and `FF` corners.
 
 <p align="center">
   <img src="docs/images/waveforms/spectre_full_adc_vin0p3.png" alt="Cadence Spectre: Full SAR ADC transient conversion at Vin = 0.3 V" width="900">
@@ -20,6 +23,23 @@ A complete transistor-level **6-bit Successive Approximation Register (SAR) Anal
 **Technology:** Cadence `gpdk090` (90 nm CMOS, `VDD = VREF = 1.0 V`, `VCM = 0.5 V`, `L = 100 nm`)  
 **Languages & Formats:** Cadence Virtuoso OpenAccess schematics, Cadence SKILL (`build_sar90.il`), SPICE netlists (PTM 90 nm BSIM4), Python 3 (post-processing)  
 **Tools:** Cadence Virtuoso / Spectre (ADE L & Parametric Analysis), ngspice-42, Python 3 (`numpy`)
+
+---
+
+## Project snapshot
+
+| Parameter | Value |
+|---|---:|
+| Architecture | SAR, binary-weighted capacitive DAC |
+| Resolution | 6 bit (64 output codes) |
+| Conversion rate | 1 MS/s |
+| Internal SAR clock | 8 MHz |
+| Supply / reference | 1.0 V |
+| C-DAC | 1.28 pF, `Cu = 20 fF` |
+| CMOS technology | 90 nm (`gpdk090`) |
+| Main design environment | Cadence Virtuoso / Spectre |
+
+> **At a glance:** The design combines bottom-plate sampling, a StrongARM comparator, an SR latch, and custom SAR control logic. The results below are schematic-level simulations; post-layout extraction has not yet been performed.
 
 ---
 
@@ -38,7 +58,7 @@ A complete transistor-level **6-bit Successive Approximation Register (SAR) Anal
 
 ---
 
-## Results at a glance
+## 1. Results at a glance
 
 | Item | Result |
 |---|---|
@@ -53,9 +73,9 @@ A complete transistor-level **6-bit Successive Approximation Register (SAR) Anal
 
 ---
 
-## Architecture
+## 2. Architecture
 
-[docs/images/architecture/binary_search_block_diagram.png]
+<p align="center"><img src="docs/images/architecture/binary_search_block_diagram.png" alt="6-bit SAR ADC architecture block diagram" width="900"></p>
 
 | # | Cell | Role |
 |---|---|---|
@@ -89,7 +109,7 @@ A complete transistor-level **6-bit Successive Approximation Register (SAR) Anal
 
 ---
 
-## Charge redistribution and worked example
+## 3. Charge redistribution and worked example
 
 During sampling, `TOP` is held at `VCM` while the bottom plates charge to `VIN`. Once `PHIS0` and `PHIS` open, total charge on `TOP` is conserved, so during each bit trial the top-plate voltage `Vx` follows:
 
@@ -115,7 +135,7 @@ Example: `Vin = 0.1 V` → expected code **6** (`000110`, since `6 × 15.625 mV 
 
 ---
 
-## Signal dictionary
+## 4. Signal dictionary
 
 | Signal | Type | Description |
 |---|---|---|
@@ -133,7 +153,7 @@ Example: `Vin = 0.1 V` → expected code **6** (`000110`, since `6 × 15.625 mV 
 
 ---
 
-## Building blocks (bottom-up hierarchy)
+## 5. Building blocks (bottom-up hierarchy)
 
 | Block | Cell(s) | Sizing (`L = 100 nm`) & Key Metric | Schematic |
 |---|---|---|---|
@@ -160,7 +180,7 @@ Example: `Vin = 0.1 V` → expected code **6** (`000110`, since `6 × 15.625 mV 
 
 ---
 
-## Simulation results (Cadence Spectre)
+## 6. Simulation results (Cadence Spectre)
 
 ### 1. Static linearity: 64 DC inputs, 0 LSB error
 
@@ -213,7 +233,7 @@ All 64 output codes match identically across `NN`, `SS`, and `FF` because corner
 
 ---
 
-## Standalone verification (`ngspice-42`)
+## 7. Standalone verification (`ngspice-42`)
 
 Every sub-block and the full ADC were also cross-verified in **ngspice-42** with PTM 90 nm BSIM4 models (`tt`, `ss`, `ff` corners with `Vth ±45–50 mV` and mobility `∓10–15 %`):
 
@@ -232,7 +252,9 @@ Every sub-block and the full ADC were also cross-verified in **ngspice-42** with
 
 ---
 
-## Repository layout
+## 8. Repository layout
+
+For a step-by-step transistor-level implementation walkthrough, see **[`SAR90_Easy_Build_Guide.pdf`](docs/SAR90_Easy_Build_Guide.pdf)** or the interactive **[HTML build guide](docs/SAR90_Easy_Build_Guide.html)**. The `skill/build_sar90.il` script is provided for automated schematic and testbench generation.
 
 ```text
 cadence/
@@ -258,7 +280,9 @@ docs/
 
 ---
 
-## Limitations and future work
+## 9. Limitations and future work
+
+The performance figures in this README are the reported simulation results for the stated setup and models. They should be interpreted as **pre-layout results**, not silicon measurements.
 
 - **Pre-layout only:** Results are schematic-level (`gpdk090` + PTM 90 nm); post-layout parasitic extraction (PEX) of the C-DAC routing and comparator matching has not been run yet.
 - **Ideal clock & reference sources:** `VDD`, `VREF`, `VCM`, `CLK`, and `T5…T0` are driven by ideal `vpulse`/`vdc` sources in the testbench; an on-chip ring/shift-register phase generator and reference buffer are the natural next step.
@@ -266,7 +290,7 @@ docs/
 
 ---
 
-## References
+## 10. References
 
 - B. Razavi, *Design of Analog CMOS Integrated Circuits* & *The StrongARM Latch Comparator* (IEEE SSC Magazine, 2015)
 - C.-C. Liu et al., "A 10-bit 50-MS/s SAR ADC With a Monotonic Capacitor Switching Procedure", *IEEE JSSC* 45(4), 2010
