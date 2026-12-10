@@ -2,9 +2,9 @@
 
 # 6-bit 1 MS/s SAR ADC in 90 nm CMOS (`gpdk090`)
 
-[https://img.shields.io/badge/PDK-gpdk090%20(90%20nm]-1e7a72)
+[https://img.shields.io/badge/PDK-gpdk090%2090nm-1e7a72]
 [https://img.shields.io/badge/sim-Cadence%20Spectre%20%2B%20ngspice--42-2f5d9e]
-[https://img.shields.io/badge/static%20error-0%20LSB%20(0%20missing%20codes]-brightgreen)
+[https://img.shields.io/badge/static%20error-0%20LSB%20%E2%80%A2%200%20missing%20codes-brightgreen]
 [https://img.shields.io/badge/SNDR-37.42%20dB%20%7C%20ENOB%205.92%20bit-brightgreen]
 [https://img.shields.io/badge/power-1.32%20%C2%B5W%20%40%201%20V-blue]
 [https://img.shields.io/badge/license-MIT-lightgrey]
@@ -32,10 +32,9 @@ A complete transistor-level **6-bit Successive Approximation Register (SAR) Anal
 5. [Building blocks (bottom-up hierarchy)](#building-blocks-bottom-up-hierarchy)
 6. [Simulation results (Cadence Spectre)](#simulation-results-cadence-spectre)
 7. [Standalone verification (ngspice-42)](#standalone-verification-ngspice-42)
-8. [Quick start](#quick-start)
-9. [Repository layout](#repository-layout)
-10. [Limitations and future work](#limitations-and-future-work)
-11. [References](#references)
+8. [Repository layout](#repository-layout)
+9. [Limitations and future work](#limitations-and-future-work)
+10. [References](#references)
 
 ---
 
@@ -230,39 +229,6 @@ Every sub-block and the full ADC were also cross-verified in **ngspice-42** with
   <img src="docs/images/waveforms/ngspice_corners_nn_ss_ff.png" alt="ngspice corner comparison NN SS FF" width="48%">
   <img src="docs/images/waveforms/ngspice_total_power.png" alt="ngspice total power breakdown" width="48%">
 </p>
-
----
-
-## Quick start
-
-### 1. Re-run standalone SPICE verification (`ngspice-42`)
-
-```bash
-cd verification/netlists
-ngspice -b full_adc_tt_vin0.1.cir
-ngspice -b full_adc_sine_tt.cir
-```
-
-### 2. Post-process ADE / SPICE CSV exports
-
-```bash
-python3 scripts/adc_post.py --help
-```
-
-### 3. Open in Cadence Virtuoso (`gpdk090`)
-
-Option A — attach the pre-built library in your `cds.lib`:
-
-```text
-DEFINE SAR66666 ./cadence/SAR66666
-```
-
-Option B — auto-generate all 14 schematics and testbenches via the included SKILL script in the Virtuoso CIW:
-
-```lisp
-load("skill/build_sar90.il")
-sarBuildAll("SAR90" "gpdk090" "100n")
-```
 
 ---
 
